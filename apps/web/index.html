@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" class="font-sans">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="一个无限画布创作工具" />
+        <link rel="icon" href="/logo.svg" />
+        <title>无限画布</title>
+        <script>
+            try {
+                var s = JSON.parse(localStorage.getItem("infinite-canvas:theme_store") || "{}");
+                var t = s.state && s.state.theme === "light" ? "light" : "dark";
+                document.documentElement.classList.toggle("dark", t === "dark");
+                document.documentElement.style.colorScheme = t;
+            } catch (e) {}
+            // 全局兜底：阻止把文件拖到窗口任意位置时 WebView2/浏览器直接用系统程序打开
+            // 该文件（表现为弹出浏览器主页）。不 stopPropagation，画布/聊天/技能区域的
+            // 局部 onDrop 仍可正常处理自己的拖入文件。
+            window.addEventListener("dragover", function (e) { e.preventDefault(); }, false);
+            window.addEventListener("drop", function (e) { e.preventDefault(); }, false);
+        </script>
+    </head>
+    <body class="bg-background text-foreground antialiased">
+        <div id="root"></div>
+        <script src="/config.js"></script>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
